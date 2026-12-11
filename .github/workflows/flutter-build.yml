@@ -2543,15 +2543,8 @@ jobs:
   # are stable, come from the distribution (linux-pkg-config). Like the other Linux debs it carries
   # the drm backend and libdrmtap, off until allow-drm-capture is on.
   # Built only when uploading (nightly, tags), as build-rustdesk-linux builds aarch64.
-  #build-rustdesk-linux-riscv64:
-  #  if: false
-  # Same build as build-rustdesk-linux x86_64 -- same vcpkg/ffmpeg, same ubuntu18.04 container, same
-  # rust and flutter -- only with the drm feature on, so it ships as the separate
-  # rustdesk-unattended-wayland deb. libdrmtap is built on the runner because bionic's meson is too
-  # old for it. A separate job rather than a matrix entry of build-rustdesk-linux: appimage and
-  # flatpak need that job, and a failure here must not skip them.
-  #build-rustdesk-linux-drm:
-  #  if: false
+  build-rustdesk-linux-riscv64:
+    if: false
     needs: [generate-bridge]
     name: build rustdesk linux riscv64
     runs-on: ubuntu-24.04
